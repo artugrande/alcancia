@@ -8,9 +8,9 @@ You tell the agent your goals for the year, your income and your fixed costs. It
 
 > 🇪🇸 Un agente de ahorro para Latinoamérica: armás tu plan conversando, cada meta es una alcancía onchain (un contrato tuyo), el agente reparte cada ingreso solo, ahorra en la moneda en la que vas a gastar (vía Textile) y te frena los impulsos antes de romper el chanchito.
 
-**Live:** https://alcancia-celo.vercel.app · ES / EN (`?lang=en`) · ⚡ one-click demo
+**Live:** https://alcancia.arturogrande.com · ES / EN (`?lang=en`) · ⚡ one-click demo
 
-**Visual explainer (problem, tracks, architecture):** https://alcancia-celo.vercel.app/como-funciona
+**Visual explainer (problem, tracks, architecture):** https://alcancia.arturogrande.com/como-funciona
 
 Built for **Agents on Open Rails** (Celo) · Track 1: Stable Agents LatAm (Ripio × Celo Core Co.)
 
@@ -26,10 +26,10 @@ Built for **Agents on Open Rails** (Celo) · Track 1: Stable Agents LatAm (Ripio
 | 💱 **Save in the currency you'll spend in** | "Florianópolis in March" fills in **wBRL**, "Cartagena" in **wCOP**. The agent converts each share via **Textile** RFQ (local → USD₮ → local). If a leg fails, it refunds you. |
 | 🧩 **Anti-impulse ritual** | Breaking a goal early: you see how far it sets you back, you write why, and the agent replies (with humor) and asks a riddle about your goal. Solve it and the agent approves the withdrawal onchain; otherwise there's a **72 h** onchain delay. Your money is never locked. |
 | ➕ **Top-ups from any currency** | Add money in the alcancía's currency (2 signatures) or from **another local stablecoin** you hold (1 signature: the agent converts via Textile and deposits). |
-| 🌎 **All six Ripio wFiat** | wARS 🇦🇷 wBRL 🇧🇷 wMXN 🇲🇽 wCOP 🇨🇴 wPEN 🇵🇪 wCLP 🇨🇱 as income and savings currencies. Ripio Ramp on/off-ramp for AR, BR, MX, CO. |
+| 🌎 **All six Ripio wFiat** | wARS 🇦🇷 wBRL 🇧🇷 wMXN 🇲🇽 wCOP 🇨🇴 wPEN 🇵🇪 wCLP 🇨🇱 as income and savings currencies. Ripio Ramp on/off-ramp for AR, BR, MX, CO (as of December 2026). |
 | 🔌 **Pays for its own infra** | Reads chain state through **buy** (usebuy.ai): **SQD** (free) to detect income, **Chainstack** Celo RPC (US$0.01 per batch, x402) for state. Receipts are shown in the app. |
 
-### What's live on Celo today (checked live)
+### What's live on Celo today (as of December 2026)
 
 | | Ripio Ramp | Textile FX on Celo |
 |---|---|---|
@@ -85,15 +85,15 @@ No database: state lives onchain (goals, balances, bps, sweep cursor). Idempoten
 | AlcanciaFactory | [`0xbbab1b684212fc4cde02eafc69bba993934e2218`](https://celo.blockscout.com/address/0xbbab1b684212fc4cde02eafc69bba993934e2218) |
 | Alcancia (implementation) | [`0x290c3c5404f34bcb8f06520a8be31fc65bd786d4`](https://celo.blockscout.com/address/0x290c3c5404f34bcb8f06520a8be31fc65bd786d4) |
 | Agent wallet | [`0xD8c9558DB1404976fB11A1fC64f3E122309B3055`](https://celo.blockscout.com/address/0xD8c9558DB1404976fB11A1fC64f3E122309B3055) |
-| ERC-8004 identity | [#9911](https://8004scan.io/agents/celo/9911) · card at [`/agent.json`](https://alcancia-celo.vercel.app/agent.json) |
+| ERC-8004 identity | [#9911](https://8004scan.io/agents/celo/9911) · card at [`/agent.json`](https://alcancia.arturogrande.com/agent.json) |
 
 **Invariants** (`contracts/src`, 27 Foundry tests incl. fuzz):
 
 - Funds in an alcancía can only ever leave to its owner. The agent can never move them anywhere.
 - Free withdrawal once the target or the deadline is reached.
-- Early withdrawal: 72 h delay, or `agentApprove()` after the riddle. The agent can shorten the wait, never extend it.
+- Early withdrawal: 72 h delay, or `agentApprove()` after the riddle. The owner can always withdraw after the 72 h delay, with or without the agent. The agent can shorten the wait, never extend it.
 - Lowering a target or pulling a deadline in also waits 72 h (otherwise it would be the back door).
-- `setAgent(0)` disconnects the agent; alcancías keep working on their own.
+- `setAgent(0)` disconnects the agent; the owner can do this at any time, and alcancías keep working on their own.
 - The sum of a user's bps is ≤ 100%. Sweeps only move the user's declared income token, and never past `block.number`.
 
 ---
@@ -103,7 +103,7 @@ No database: state lives onchain (goals, balances, bps, sweep cursor). Idempoten
 | Rule | How |
 |---|---|
 | Celo mainnet (42220) | Contracts and every transaction on mainnet. |
-| ERC-8021 attribution on **every** tx | `@celo/attribution-tags`: `withAttribution([...])` on the agent's wallet client and `dataSuffix` on every frontend write. Codes: `celo_cbcc681c15b7` (assigned at enrollment) + `celo_595aac690f07` (repo-derived), in one suffix. Contract deployments are tagged too (suffix after the constructor args). |
+| ERC-8021 attribution on **every** tx | [`@celo/attribution-tags`](https://github.com/celo-org/attribution-tags): `withAttribution([...])` on the agent's wallet client and `dataSuffix` on every frontend write. Codes: `celo_cbcc681c15b7` (assigned at enrollment) + `celo_595aac690f07` (repo-derived), in one suffix. Contract deployments are tagged too (suffix after the constructor args). |
 | ERC-8004 identity | Agent #9911, registered from the agent wallet. |
 | Public repo | This one. |
 | Who pays gas | Users pay their own (approve, create, withdraw, top-ups). The agent pays its own (sweep, FX, approvals). No relayer. The buy gateway sponsors gas for x402 settlements. |
@@ -126,7 +126,6 @@ npm run dev
 
 ## Roadmap
 
-- **Yield:** there is no onchain wFiat yield on Celo today (the only real wARS yield is a Morpho vault on Ethereum, ~24% APY). A wARS/wBRL lending market on Celo would plug straight into each alcancía.
 - More Textile corridors (wMXN buy, wPEN, wCLP) as makers come online.
 - A guardian friend who approves early withdrawals, weekly summary by email/push, MiniPay listing.
 
