@@ -156,7 +156,7 @@ const ES: Copy = {
     ["🇵🇪 wPEN", "—", "sin corredor"],
     ["🇨🇱 wCLP", "—", "sin corredor"],
   ],
-  marketNote: "Si una meta es en una moneda sin mercado, se ahorra en tu moneda y se recalcula con el tipo de cambio. La app te lo avisa. Rendimiento: hoy no hay dónde poner stablecoins locales a rendir en Celo; está en el roadmap.",
+  marketNote: "Si una meta es en una moneda sin mercado, se ahorra en tu moneda y se recalcula con el tipo de cambio. La app te lo avisa.",
   linksTitle: "Links",
 };
 
@@ -267,7 +267,7 @@ const EN: Copy = {
     ["🇵🇪 wPEN", "—", "no corridor"],
     ["🇨🇱 wCLP", "—", "no corridor"],
   ],
-  marketNote: "If a goal is in a currency with no market, it's saved in your currency and re-priced with the exchange rate. The app tells you. Yield: there's nowhere to earn yield on local stablecoins on Celo yet; it's on the roadmap.",
+  marketNote: "If a goal is in a currency with no market, it's saved in your currency and re-priced with the exchange rate. The app tells you.",
   linksTitle: "Links",
 };
 
@@ -519,7 +519,7 @@ export default function HowItWorks() {
       <Section title={c.linksTitle}>
         <div className="grid gap-3 sm:grid-cols-2">
           {[
-            ["App", "https://alcancia-celo.vercel.app", "alcancia-celo.vercel.app"],
+            ["App", "https://alcancia.arturogrande.com", "alcancia.arturogrande.com"],
             ["GitHub", "https://github.com/artugrande/alcancia", "artugrande/alcancia"],
             ["AlcanciaFactory", `https://celo.blockscout.com/address/${FACTORY}`, `${FACTORY.slice(0, 10)}…`],
             [lang === "en" ? "Agent wallet" : "Wallet del agente", `https://celo.blockscout.com/address/${AGENT}`, `${AGENT.slice(0, 10)}…`],
